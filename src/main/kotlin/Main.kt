@@ -8,9 +8,9 @@ fun main() {
         println("0. Выход из приложения")
         println("Введите пункт меню:")
 
-        val punkt = readln()
+        val point = readln()
 
-        when (punkt) {
+        when (point) {
             "0" -> {
                 println("Выход из приложения")
                 return
@@ -51,7 +51,6 @@ fun task1() {
         }
     }
 
-    // Вывод массива
     println("\nВведенный массив:")
     for (i in 0 until rows) {
         for (j in 0 until cols) {
@@ -60,7 +59,6 @@ fun task1() {
         println()
     }
 
-    // Подсчет различных цифр
     val digits = mutableSetOf<Char>()
     for (i in 0 until rows) {
         for (j in 0 until cols) {
@@ -92,7 +90,6 @@ fun task2() {
         }
     }
 
-    // Вывод матрицы
     println("\nВведенная матрица:")
     for (i in 0 until size) {
         for (j in 0 until size) {
@@ -101,19 +98,18 @@ fun task2() {
         println()
     }
 
-    // Проверка симметричности
-    var isSymmetric = true
+    var mirror = true
     for (i in 0 until size) {
         for (j in i + 1 until size) {
             if (matrix[i][j] != matrix[j][i]) {
-                isSymmetric = false
+                mirror = false
                 break
             }
         }
-        if (!isSymmetric) break
+        if (!mirror) break
     }
 
-    if (isSymmetric) {
+    if (mirror) {
         println("Матрица симметрична относительно главной диагонали")
     } else {
         println("Матрица НЕ симметрична относительно главной диагонали")
@@ -133,7 +129,6 @@ fun task3() {
         return
     }
 
-    // Создаем зашифрованный алфавит
     val encryptedAlphabet = CharArray(33)
     for (i in 0 until 33) {
         encryptedAlphabet[permutation[i]!! - 1] = alphabet[i]
@@ -241,17 +236,14 @@ fun task4() {
     val frequency1 = mutableMapOf<Int, Int>()
     val frequency2 = mutableMapOf<Int, Int>()
 
-    // Подсчет частот в первом массиве
     for (num in intArr1) {
         frequency1[num] = frequency1.getOrDefault(num, 0) + 1
     }
 
-    // Подсчет частот во втором массиве
     for (num in intArr2) {
         frequency2[num] = frequency2.getOrDefault(num, 0) + 1
     }
 
-    // Находим пересечение с учетом минимальных частот
     val result = mutableListOf<Int>()
     for ((num, count1) in frequency1) {
         if (num in frequency2) {
